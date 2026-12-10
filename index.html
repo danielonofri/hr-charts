@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>HR Charts</title>
+    <meta name="theme-color" content="#1565c0">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <style>
+        :root {
+            --bg: #f5f6fa;
+            --card: #fff;
+            --text: #1c1c1e;
+            --muted: #6b7280;
+            --accent: #1565c0;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #121212;
+                --card: #1e1e1e;
+                --text: #f1f1f1;
+                --muted: #9ca3af;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: env(safe-area-inset-top) 12px env(safe-area-inset-bottom);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 4px;
+        }
+
+        h1 {
+            font-size: 1.2rem;
+            margin: 0;
+        }
+
+        button {
+            background: var(--accent);
+            color: #fff;
+            border: 0;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: .9rem;
+            cursor: pointer;
+        }
+
+        button.ghost {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        button.active {
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        .ranges {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .stats .v {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .stats .l {
+            font-size: .75rem;
+            color: var(--muted);
+        }
+
+        /* .chart-box {
+            position: relative;
+            height: 220px;
+        } */
+        .chart-box {
+            position: relative;
+            height: 40vh;
+            min-height: 200px;
+        }
+
+        #status {
+            font-size: .8rem;
+            color: var(--muted);
+            margin: 4px 4px 12px;
+        }
+
+        .notes li {
+            padding: 6px 0;
+            border-bottom: 1px solid #8883;
+            font-size: .9rem;
+            list-style: none;
+        }
+
+        .notes ul {
+            padding: 0;
+            margin: 0;
+        }
+
+        details summary {
+            cursor: pointer;
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        input[type=url] {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #8885;
+            background: var(--card);
+            color: var(--text);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Frecuencia cardíaca</h1>
+        <button id="btnRefresh" class="ghost">Actualizar</button>
+    </header>
+
+    <div class="ranges">
+        <button class="ghost active" data-range="1h">1 h</button>
+        <button class="ghost" data-range="6h">6 h</button>
+        <button class="ghost" data-range="24h">24 h</button>
+        <button class="ghost" data-range="7d">7 d</button>
+    </div>
+
+    <div id="status">Listo</div>
+
+    <section class="card stats">
+        <div>
+            <div class="v" id="sMin">--</div>
+            <div class="l">Mín</div>
+        </div>
+        <div>
+            <div class="v" id="sAvg">--</div>
+            <div class="l">Media</div>
+        </div>
+        <div>
+            <div class="v" id="sMax">--</div>
+            <div class="l">Máx</div>
+        </div>
+        <div>
+            <div class="v" id="sN">0</div>
+            <div class="l">Lecturas</div>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="chart-box"><canvas id="chart"></canvas></div>
+    </section>
+
+    <section class="card">
+        <strong>Actividades del periodo</strong>
+        <ul class="notes" id="notes"></ul>
+    </section>
+
+    <details class="card">
+        <summary>Configuración</summary>
+        <label>URL base del servidor (sin / final)</label>
+        <input type="url" id="apiBase" placeholder="https://tu-servidor.com">
+        <button id="btnSave">Guardar</button>
+    </details>
+
+    <script src="chart.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
